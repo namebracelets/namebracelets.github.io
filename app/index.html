@@ -9,9 +9,14 @@
   <meta property="og:description" content="Put the French Market calendar on your home screen: free, no app store, no account.">
   <link rel="canonical" href="https://namebracelets.github.io/Calendar-/app/">
   <!-- namebracelets.github.io/app (Adam, 2026-12-24): the short address on the QR code. It goes straight to the calendar's
-       "Get The App" page; anything after the address (?…, #…) is kept. -->
-  <meta http-equiv="refresh" content="0; url=/Calendar-/app/">
-  <script>location.replace("/Calendar-/app/" + location.search + location.hash);</script>
+       "Get The App" page (or, inside the app, the calendar); anything after the address (?…, #…) is kept. -->
+  <!-- Inside the app (Android phones and computers send this address to the app once it's installed: its scope is the
+       whole site), straight to the calendar (Adam, 2026-12-24, 3:48 PM); in a browser, to the Get The App page. -->
+  <script>
+    var inApp = ["standalone", "fullscreen", "minimal-ui"].some(function (m) { return matchMedia("(display-mode: " + m + ")").matches; }) || navigator.standalone === true;
+    location.replace((inApp ? "/Calendar-/" : "/Calendar-/app/") + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/Calendar-/app/"></noscript>
 </head>
 <body style="font-family: system-ui, sans-serif; text-align: center; padding: 3rem 1rem;">
   <p><a href="/Calendar-/app/">Get the French Market calendar app</a></p>
